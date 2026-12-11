@@ -1,0 +1,57 @@
+﻿@model InventoryMvcApp.Models.Equipment
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="AssetTag" class="form-label"></label>
+        <input asp-for="AssetTag" class="form-control" placeholder="e.g., LAB-PC-001" />
+        <span asp-validation-for="AssetTag" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="ItemName" class="form-label"></label>
+        <input asp-for="ItemName" class="form-control" placeholder="e.g., Canon DSLR" />
+        <span asp-validation-for="ItemName" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Brand" class="form-label"></label>
+        <input asp-for="Brand" class="form-control" placeholder="e.g., Canon, Dell, Epson" />
+        <span asp-validation-for="Brand" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="CategoryId" class="form-label"></label>
+        <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select">
+            <option value="">-- Select Category --</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="UnitCost" class="form-label"></label>
+        <div class="input-group">
+            <span class="input-group-text">₱</span>
+            <input asp-for="UnitCost" class="form-control" />
+        </div>
+        <span asp-validation-for="UnitCost" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="TotalQuantity" class="form-label"></label>
+        <input asp-for="TotalQuantity" class="form-control" />
+        <span asp-validation-for="TotalQuantity" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="AvailableStock" class="form-label"></label>
+        <input asp-for="AvailableStock" class="form-control" />
+        <span asp-validation-for="AvailableStock" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="DateAcquired" class="form-label"></label>
+        <input asp-for="DateAcquired" class="form-control" />
+        <span asp-validation-for="DateAcquired" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 d-flex align-items-end">
+        <div class="form-check form-switch mb-2">
+            <input asp-for="IsOperational" class="form-check-input" />
+            <label asp-for="IsOperational" class="form-check-label">Operational (turn off if under repair)</label>
+        </div>
+    </div>
+</div>
